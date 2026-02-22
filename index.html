@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claimed Lands</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Game canvas"></canvas>
+
+      <!-- HUD/UI (separado do canvas para facilitar evolução futura) -->
+      <div id="hud" aria-label="HUD">
+        <div class="hud-row">
+          <div class="hud-item"><span id="hudLabelPlayer" class="hud-label">Player:</span> <span id="hudPlayerName">-</span></div>
+          <div class="hud-item"><span id="hudLabelGold" class="hud-label">Gold:</span> <span id="hudGold">0</span></div>
+          <div class="hud-item"><span id="hudLabelWood" class="hud-label">Wood:</span> <span id="hudWood">0</span></div>
+        </div>
+        <div id="hudContext" class="hud-context" hidden>Press E to interact</div>
+      </div>
+
+      <!-- Menu principal -->
+      <div id="mainMenu" class="overlay" hidden>
+        <div class="panel" role="dialog" aria-label="Menu principal">
+          <div id="mainMenuTitle" class="panel-title">Claimed Lands</div>
+          <div id="mainMenuSubtitle" class="panel-subtitle">Enter your name and start</div>
+
+          <label class="field">
+            <span id="playerNameLabel" class="field-label">Player name</span>
+            <input id="playerNameInput" class="field-input" type="text" maxlength="20" placeholder="e.g. Adventurer" />
+          </label>
+
+          <label class="field">
+            <span id="languageLabel" class="field-label">Language</span>
+            <select id="languageSelect" class="field-input" aria-label="Language select">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="pt">Português</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span id="musicLabel" class="field-label">Music</span>
+            <span class="field-inline">
+              <input id="musicEnabled" type="checkbox" />
+              <span id="musicEnabledText">Enable music</span>
+            </span>
+          </label>
+
+          <label class="field">
+            <span id="musicVolumeLabel" class="field-label">Music volume</span>
+            <input id="musicVolume" class="field-input" type="range" min="0" max="100" step="1" value="50" />
+          </label>
+
+          <div class="panel-actions">
+            <button id="btnPlay" class="btn btn-primary" type="button">Play</button>
+            <button id="btnCredits" class="btn" type="button">Credits</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Créditos -->
+      <div id="credits" class="overlay" hidden>
+        <div class="panel" role="dialog" aria-label="Créditos">
+          <div id="creditsTitle" class="panel-title">Credits</div>
+          <div class="panel-subtitle">
+            <span id="creditsLineProject">Project: Claimed Lands</span><br />
+            <span id="creditsLineDev">Developed by:</span> Mateus Tormes Gervazioni<br />
+            <span id="creditsLineLinkedIn">LinkedIn:</span>
+            <a href="https://www.linkedin.com/in/mateus-tormes-gervazioni/" target="_blank" rel="noreferrer">https://www.linkedin.com/in/mateus-tormes-gervazioni/</a>
+            <br />
+            <span id="creditsLineThanks">Thanks for playing.</span>
+          </div>
+          <div class="panel-actions">
+            <button id="btnBackFromCredits" class="btn btn-primary" type="button">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause (ESC) -->
+      <div id="pauseMenu" class="overlay" hidden>
+        <div class="panel" role="dialog" aria-label="Jogo pausado">
+          <div id="pauseTitle" class="panel-title">Paused</div>
+          <div class="panel-actions">
+            <button id="btnResume" class="btn btn-primary" type="button">Resume</button>
+            <button id="btnRestart" class="btn" type="button">Restart</button>
+            <button id="btnReturnMenu" class="btn" type="button">Return Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loja/Itens (NPC) -->
+      <div id="shop" class="overlay" hidden>
+        <div class="panel" role="dialog" aria-label="Loja">
+          <div id="shopTitle" class="panel-title">Shop</div>
+          <div id="shopSubtitle" class="panel-subtitle">Buy items using gold/wood</div>
+          <div id="shopList" class="shop-list" aria-label="Lista de itens"></div>
+          <div class="panel-actions">
+            <button id="btnCloseShop" class="btn" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expansão da casa -->
+      <div id="houseExpand" class="overlay" hidden>
+        <div class="panel" role="dialog" aria-label="Expandir casa">
+          <div id="houseExpandTitle" class="panel-title">Expand house</div>
+          <div id="houseExpandSubtitle" class="panel-subtitle">Escolha um lado para expandir</div>
+          <div class="panel-actions">
+            <button id="btnExpandUp" class="btn" type="button">Up</button>
+            <button id="btnExpandDown" class="btn" type="button">Down</button>
+            <button id="btnExpandLeft" class="btn" type="button">Left</button>
+            <button id="btnExpandRight" class="btn" type="button">Right</button>
+            <button id="btnCloseExpand" class="btn btn-primary" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
